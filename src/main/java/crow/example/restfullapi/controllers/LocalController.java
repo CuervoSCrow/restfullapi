@@ -19,5 +19,5 @@ public class LocalController {
         return localService.findAllLocals();
     }
 
-    
+
 }
