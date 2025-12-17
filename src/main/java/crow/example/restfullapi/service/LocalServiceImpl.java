@@ -6,6 +6,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 
 @Service
 public class LocalServiceImpl
@@ -17,5 +19,55 @@ public class LocalServiceImpl
     @Override
     public List<Local> findAllLocals() {
         return localRepository.findAll();
+    }
+
+    @Override
+    public Local saveLocal(Local local) {
+        return localRepository.save(local);
+    }
+
+    @Override
+    public Local updateLocal(Long id, Local local) {
+        Local localDb = localRepository.findById(id).get();
+
+        if(Objects.nonNull(local.getCode()) && !""
+                .equalsIgnoreCase(local.getCode())){
+            localDb.setCode(local.getCode());
+        }
+        if(Objects.nonNull(local.getName()) && !""
+                .equalsIgnoreCase(local.getName())){
+            localDb.setName(local.getName());
+        }
+        if(Objects.nonNull(local.getFloor()) && !""
+                .equalsIgnoreCase(local.getFloor())){
+            localDb.setFloor(local.getFloor());
+        }
+
+        return localRepository.save(localDb);
+    }
+
+    @Override
+    public void deleteLocal(Long id) {
+        localRepository.deleteById(id);
+    }
+
+    @Override
+    public Optional<Local> findLocalByNameWithJPQL(String name) {
+        return localRepository.findLocalByNameWithJPQL(name);
+    }
+
+    @Override
+    public Optional<Local> findByName(String name) {
+        return localRepository.findByName(name);
+    }
+
+    @Override
+    public Optional<Local> findByNameIgnoreCase(String name) {
+        return localRepository.findByNameIgnoreCase(name);
+    }
+
+    @Override
+    public List<Local> findByNameIgnoreCaseContaining(String name) {
+        return localRepository.findByNameIgnoreCaseContaining(name);
     }
 }
