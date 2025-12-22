@@ -1,6 +1,7 @@
 package crow.example.restfullapi.controllers;
 
 import crow.example.restfullapi.entity.Local;
+import crow.example.restfullapi.error.LocalNotFoundException;
 import crow.example.restfullapi.service.LocalService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -66,6 +67,13 @@ public class LocalController {
             @PathVariable String name) {
         return localService
                 .findByNameIgnoreCaseContaining(name);
+    }
+
+    @GetMapping("/findLocalById/{id}")
+    public Local findLocalById(
+            @PathVariable Long id)
+        throws LocalNotFoundException {
+        return localService.findById(id);
     }
 
 

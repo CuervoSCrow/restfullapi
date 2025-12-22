@@ -1,6 +1,7 @@
 package crow.example.restfullapi.service;
 
 import crow.example.restfullapi.entity.Local;
+import crow.example.restfullapi.error.LocalNotFoundException;
 import crow.example.restfullapi.repository.LocalRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -69,5 +70,14 @@ public class LocalServiceImpl
     @Override
     public List<Local> findByNameIgnoreCaseContaining(String name) {
         return localRepository.findByNameIgnoreCaseContaining(name);
+    }
+
+    @Override
+    public Local findById(Long id) throws LocalNotFoundException {
+        Optional<Local> localOpt = localRepository.findById(id);
+        if(!localOpt.isPresent()){
+            throw new LocalNotFoundException("Local not found with id : " + id);
+        }
+        return localOpt.get();
     }
 }
