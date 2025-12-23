@@ -3,6 +3,7 @@ package crow.example.restfullapi.controllers;
 import crow.example.restfullapi.entity.Local;
 import crow.example.restfullapi.error.LocalNotFoundException;
 import crow.example.restfullapi.service.LocalService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,6 +23,7 @@ public class LocalController {
 
     @PostMapping("/saveLocal")
     public Local saveLocal(
+            @Valid
             @RequestBody Local local) {
         return localService.saveLocal(local);
     }
