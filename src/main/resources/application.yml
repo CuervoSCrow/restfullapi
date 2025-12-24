@@ -1,0 +1,51 @@
+server:
+  port: 8080
+spring:
+  profiles:
+    active: dev
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  jpa:
+    database: POSTGRESQL
+    show-sql: true
+    generate-ddl: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  sql:
+    init:
+      platform: postgresql
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bdmallapp
+    username: canzervero
+    password: cuervo
+---
+spring:
+  config:
+    activate:
+      on-profile: qa
+
+  jpa:
+    database: POSTGRESQL
+    show-sql: true
+    generate-ddl: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  sql:
+    init:
+      platform: postgresql
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bdmallapp_qa
+    username: canzervero
+    password: cuervo
