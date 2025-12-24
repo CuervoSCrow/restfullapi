@@ -36,7 +36,7 @@ class LocalServiceTest {
     }
 
     @Test
-    @DisplayName("Prueba de obtencion de informacion de un local enviando un nombre validoP")
+    @DisplayName("Prueba de obtencion de informacion de un local enviando un nombre valido")
     public void findByNameIgnoreCaseShouldFoundTest(){
         String name = "Petshop";
         Local localOpt = localService.findByNameIgnoreCase(name).get();
